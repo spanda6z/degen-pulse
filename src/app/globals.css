@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  /* DEGEN PULSE Brand Colors */
+  --background: #080B12;
+  --secondary-bg: #101722;
+  --card-bg: #151E2B;
+  --accent-green: #B8FF55;
+  --secondary-accent: #8B5CF6;
+  --primary-text: #F8FAFC;
+  --muted-text: #94A3B8;
+  --positive: #22C55E;
+  --negative: #EF4444;
+  --border: #1E293B;
+  --border-hover: #334155;
+
+  --background: #080B12;
+  --foreground: #F8FAFC;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: #101722;
+  --color-card: #151E2B;
+  --color-accent: #B8FF55;
+  --color-accent-purple: #8B5CF6;
+  --color-muted: #94A3B8;
+  --color-positive: #22C55E;
+  --color-negative: #EF4444;
+  --color-border: #1E293B;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar for terminal feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Subtle glow for live indicators */
+.live-glow {
+  box-shadow: 0 0 8px rgba(184, 255, 85, 0.4);
+}
+
+.accent-glow {
+  box-shadow: 0 0 12px rgba(184, 255, 85, 0.25);
+}
+
+/* Trading table styles */
+.data-table th {
+  @apply text-xs font-medium uppercase tracking-wider text-muted;
+}
+
+.data-table td {
+  @apply text-sm;
+}
+
+/* Smooth transitions */
+.transition-theme {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
