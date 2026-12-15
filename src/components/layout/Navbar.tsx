@@ -7,7 +7,6 @@ import {
   Menu,
   X,
   Activity,
-  User,
   Bell,
 } from "lucide-react";
 import { useState } from "react";
@@ -35,7 +34,6 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-[#080B12]/95 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-4 px-4 lg:px-6">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent/10 border border-accent/30">
             <Activity className="h-4.5 w-4.5 text-accent" strokeWidth={2.5} />
@@ -50,7 +48,6 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden xl:flex items-center gap-0.5">
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -74,9 +71,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right side */}
         <div className="flex items-center gap-2">
-          {/* Live indicator */}
           <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
@@ -85,7 +80,6 @@ export function Navbar() {
             <span className="text-[10px] font-medium text-muted">LIVE</span>
           </div>
 
-          {/* Search */}
           <Button
             variant="ghost"
             size="icon"
@@ -95,17 +89,10 @@ export function Navbar() {
             <Search className="h-4 w-4" />
           </Button>
 
-          {/* Notifications */}
           <Button variant="ghost" size="icon" className="h-8 w-8 text-muted hidden sm:flex">
             <Bell className="h-4 w-4" />
           </Button>
 
-          {/* Account */}
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted hidden sm:flex">
-            <User className="h-4 w-4" />
-          </Button>
-
-          {/* Mobile menu */}
           <Button
             variant="ghost"
             size="icon"
@@ -117,7 +104,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Search bar */}
       {searchOpen && (
         <div className="border-t border-border bg-secondary px-4 py-3">
           <div className="mx-auto max-w-[1600px]">
@@ -134,7 +120,6 @@ export function Navbar() {
         </div>
       )}
 
-      {/* Mobile nav */}
       {mobileOpen && (
         <div className="border-t border-border bg-secondary xl:hidden">
           <nav className="mx-auto flex max-w-[1600px] flex-col gap-0.5 p-3">
