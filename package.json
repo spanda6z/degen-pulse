@@ -27,7 +27,8 @@
     "@radix-ui/react-separator": "^1.1.1",
     "@radix-ui/react-scroll-area": "^1.2.2",
     "@supabase/supabase-js": "^2.47.10",
-    "@supabase/ssr": "^0.5.2"
+    "@supabase/ssr": "^0.5.2",
+    "pg": "^8.13.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -37,7 +38,8 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@types/pg": "^8.11.10"
   },
   "engines": {
     "node": ">=20"
