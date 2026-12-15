@@ -4,6 +4,8 @@
 
 Real-time crypto news and market intelligence platform for Solana traders, meme coin traders, and Web3 enthusiasts.
 
+**No login or signup** — public read-only intelligence terminal.
+
 ## Status
 
 **Milestone 1 — Complete (UI foundation)** ✅
@@ -15,40 +17,33 @@ Real-time crypto news and market intelligence platform for Solana traders, meme 
 - Stub pages for all main routes
 - Component library foundation
 
-**Milestone 2 — Schema + Auth + API** ✅
+**Milestone 2 — Database + API** ✅
 
-- Full Supabase PostgreSQL schema + RLS policies (see `supabase/migrations/`)
-- TypeScript database types
-- Supabase browser / server / service clients
-- Auth session middleware
-- Seed news categories
+- Railway Postgres schema
 - API routes: `/api/news`, `/api/markets`, `/api/tokens`
+- Graceful degradation when env vars are missing
 
-**Milestone 3 — Market data scaffolding** ✅ (in progress)
+**Milestone 3 — Market data scaffolding** ✅
 
 - DexScreener public API client + normalizer
-- Birdeye client (requires `BIRDEYE_API_KEY`)
+- Birdeye client (optional key)
 - Live route: `GET /api/tokens/trending`
 - Placeholders for Pump.fun, Raydium, Whales
-
-**Remaining** require API keys and deeper integrations (Helius, OpenAI, PumpPortal, etc.).
 
 ## Tech Stack
 
 - Next.js 16 (App Router) + TypeScript
 - Tailwind CSS 4
 - Lucide icons
-- Recharts (charts — to be integrated)
-- Radix primitives + CVA for components
-- Supabase (Auth + Postgres)
-- DexScreener / Birdeye / Helius (planned)
+- Railway Postgres (`pg`)
+- DexScreener / Birdeye / Helius (as needed)
 
 ## Getting Started
 
 ```bash
 npm install
 cp .env.example .env.local
-# fill Supabase keys, then:
+# set DATABASE_URL if using Postgres
 npm run dev
 ```
 
@@ -57,13 +52,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Environment Variables
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-
-HELIUS_API_KEY=
-BIRDEYE_API_KEY=
-OPENAI_API_KEY=
+DATABASE_URL=          # Railway Postgres
+BIRDEYE_API_KEY=       # optional
+HELIUS_API_KEY=        # optional
+OPENAI_API_KEY=        # optional (news AI)
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
 ## Design System
@@ -83,17 +76,23 @@ OPENAI_API_KEY=
 ## Development Roadmap
 
 1. **Milestone 1** ✅ Visual identity, navigation, homepage, layout
-2. **Milestone 2** ✅ Supabase schema, auth, API architecture
-3. **Milestone 3** ✅ Live market data scaffolding (DexScreener live)
+2. **Milestone 2** ✅ Database schema + API architecture (Railway Postgres)
+3. **Milestone 3** ✅ Live market data scaffolding (DexScreener)
 4. **Milestone 4** — Pump.fun + Raydium dashboards
 5. **Milestone 5** — Automated news ingestion + AI summaries
-6. **Milestone 6** — Whale watch, watchlists, alerts
-7. **Milestone 7** — Admin dashboard, SEO, testing, deployment
+6. **Milestone 6** — Whale watch monitoring
+7. **Milestone 7** — SEO, testing, production hardening
+
+**Out of scope:** user accounts, login/signup, personal watchlists, per-user alerts.
+
+## Deploy on Railway
+
+See [RAILWAY.md](./RAILWAY.md).
 
 ## Important Notes
 
-- Demo data is clearly labeled where live feeds are not yet connected.
-- No API keys are embedded in the frontend.
+- Demo data is clearly labeled where live feeds are not connected.
+- No API keys in frontend code.
 - Integrations fail gracefully when credentials are missing.
 
 ## License
