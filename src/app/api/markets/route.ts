@@ -1,33 +1,25 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { querySafe } from "@/lib/db";
 
 export async function GET() {
   try {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (!process.env.DATABASE_URL) {
       return NextResponse.json({
         data: null,
         meta: {
-          message: "Supabase not configured. Market snapshots unavailable.",
+          message:
+            "DATABASE_URL not set. Link Railway Postgres or set the connection string.",
         },
       });
     }
 
-    const supabase = await createClient();
+    const { rows } = await querySafe(
+      `SELECT * FROM market_snapshots
+       ORDER BY captured_at DESC
+       LIMIT 1`
+    );
 
-    const { data, error } = await supabase
-      .from("market_snapshots")
-      .select("*")
-      .order("captured_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (error) {
-      console.error("[api/markets]", error);
-      return NextResponse.json(
-        { error: "Failed to fetch market data", details: error.message },
-        { status: 500 }
-      );
-    }
+    const data = rows[0] ?? null;
 
     return NextResponse.json({
       data,
@@ -37,7 +29,7 @@ export async function GET() {
       },
     });
   } catch (err) {
-    console.error("[api/markets] unexpected", err);
+    console.error("[api/markets]", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { querySafe } from "@/lib/db";
 
 export async function GET(request: NextRequest) {
   try {
@@ -8,47 +8,60 @@ export async function GET(request: NextRequest) {
     const limit = Math.min(Number(searchParams.get("limit") || 20), 100);
     const offset = Number(searchParams.get("offset") || 0);
 
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (!process.env.DATABASE_URL) {
       return NextResponse.json({
         data: [],
         meta: {
           total: 0,
           limit,
           offset,
-          message: "Supabase not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+          message:
+            "DATABASE_URL not set. Link Railway Postgres or set the connection string.",
         },
       });
     }
 
-    const supabase = await createClient();
-
-    let query = supabase
-      .from("news_articles")
-      .select("*", { count: "exact" })
-      .eq("is_published", true)
-      .order("published_at", { ascending: false })
-      .range(offset, offset + limit - 1);
-
+    const params: unknown[] = [];
+    let where = "WHERE is_published = true";
     if (category && category !== "all") {
-      query = query.eq("category_slug", category);
+      params.push(category);
+      where += ` AND category_slug = $${params.length}`;
     }
 
-    const { data, error, count } = await query;
+    params.push(limit);
+    const limitIdx = params.length;
+    params.push(offset);
+    const offsetIdx = params.length;
 
-    if (error) {
-      console.error("[api/news]", error);
-      return NextResponse.json(
-        { error: "Failed to fetch news", details: error.message },
-        { status: 500 }
-      );
-    }
+    const { rows } = await querySafe(
+      `SELECT * FROM news_articles
+       ${where}
+       ORDER BY published_at DESC
+       LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
+      params
+    );
+
+    const countParams = category && category !== "all" ? [category] : [];
+    const countWhere =
+      category && category !== "all"
+        ? "WHERE is_published = true AND category_slug = $1"
+        : "WHERE is_published = true";
+    const countRes = await querySafe<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM news_articles ${countWhere}`,
+      countParams
+    );
 
     return NextResponse.json({
-      data: data ?? [],
-      meta: { total: count ?? 0, limit, offset },
+      data: rows,
+      meta: {
+        total: Number(countRes.rows[0]?.count ?? 0),
+        limit,
+        offset,
+        source: "railway-postgres",
+      },
     });
   } catch (err) {
-    console.error("[api/news] unexpected", err);
+    console.error("[api/news]", err);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
